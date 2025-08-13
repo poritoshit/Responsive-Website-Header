@@ -1,0 +1,92 @@
+
+    :root{
+      --bg: #0b1220;
+      --panel: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --brand: #4f46e5;
+      --brand-2: #22d3ee;
+      --ring: #60a5fa;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, #0b1220 0%, #0b1220 70%, #0d1324 100%);
+      color: var(--text);
+      min-height: 100svh;
+    }
+
+    /* Header wrapper */
+    .site-header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: color-mix(in oklab, var(--panel) 85%, transparent);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: box-shadow .25s ease, background .25s ease;
+    }
+    .site-header.is-scrolled{ box-shadow: var(--shadow); }
+
+    .container{max-width:1100px;margin-inline:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+
+    /* Logo */
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700}
+    .brand-badge{
+      width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+      background: conic-gradient(from 45deg, var(--brand), var(--brand-2));
+      color:white; font-weight:800; letter-spacing:.3px;
+      box-shadow: 0 4px 14px rgba(79,70,229,.45);
+    }
+
+    /* Nav */
+    nav{margin-left:auto}
+    .nav-list{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+    .nav-item{position:relative}
+    .nav-link{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:500}
+    .nav-link:hover, .nav-link:focus-visible{background:rgba(255,255,255,.06);outline:none}
+
+    /* Dropdown */
+    .dropdown-toggle svg{transition:transform .2s ease}
+    .dropdown[aria-expanded="true"] .dropdown-toggle svg{transform:rotate(180deg)}
+    .dropdown-menu{position:absolute;inset:auto 0 auto 0;top: calc(100% + 8px);min-width:240px;background:#0b1020;border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+    .dropdown[aria-expanded="true"] .dropdown-menu{display:block}
+    .dropdown-group{display:grid;grid-template-columns: 1fr;gap:6px}
+    .dropdown-link{display:flex;gap:10px;padding:10px;border-radius:10px;text-decoration:none;color:var(--text)}
+    .dropdown-link:hover, .dropdown-link:focus-visible{background:rgba(255,255,255,.06);outline:none}
+    .dropdown-link small{color:var(--muted)}
+
+    /* Search */
+    .search{position:relative;flex:0 0 260px}
+    .search input{
+      width:100%;padding:10px 36px 10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);color:var(--text)
+    }
+    .search input::placeholder{color:var(--muted)}
+    .search svg{position:absolute;right:10px;top:50%;translate:0 -50%}
+
+    /* CTA */
+    .cta{margin-left:4px}
+    .btn{padding:10px 14px;border:none;border-radius:12px;font-weight:700;color:#0b1220;background:linear-gradient(135deg,var(--brand),var(--brand-2));cursor:pointer}
+    .btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+
+    /* Mobile */
+    .burger{display:none; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); padding:10px; border-radius:12px}
+    .burger:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+
+    @media (max-width: 900px){
+      .search{display:none}
+      nav{position:fixed; inset:70px 14px auto 14px; background:#0b1020; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px; display:none}
+      nav.open{display:block}
+      .nav-list{flex-direction:column}
+      .dropdown-menu{position:static; display:block; box-shadow:none; border:none; padding:4px 0; background:transparent}
+      .burger{display:inline-flex; margin-left:auto}
+    }
+
+    /* Focus visibility for better a11y */
+    a, button{ -webkit-tap-highlight-color: transparent; }
